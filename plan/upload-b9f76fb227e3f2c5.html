@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Haftalık plan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plan">
+<meta name="theme-color" content="#f3f5f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101412" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="upload-1fe99ecde1819c67.png">
+<link rel="icon" href="upload-1fe99ecde1819c67.png">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f3f5f1; --card:#fff; --ink:#17211c; --soft:#5a6861; --line:#dbe1dc;
+  --acc:#0b6b4d; --on-acc:#fff; --tint:#e2efe8; --bad:#b3261e; --ring:#0b6b4d;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#101412; --card:#1a201d; --ink:#e8eeea; --soft:#9daaa3; --line:#2c3530;
+  --acc:#63cda3; --on-acc:#06281b; --tint:#1c3329; --bad:#ff9a90; --ring:#63cda3;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,system-ui,"Segoe UI",sans-serif;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 96px) env(safe-area-inset-left);
+  -webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.wrap{max-width:620px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:4px;padding:14px 0 6px}
+h1{font-size:26px;line-height:1.15;letter-spacing:-.01em;margin:0;flex:1;min-width:0}
+h1 small{display:block;font-size:15px;font-weight:400;letter-spacing:0;color:var(--soft);margin-top:3px}
+.txt{min-height:44px;padding:0 10px;color:var(--acc);font-weight:600}
+.dots{min-width:44px;font-size:22px;line-height:1}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:8px 16px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:44px;max-width:220px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}
+.tab.add{color:var(--acc);font-weight:600}
+.seg{display:flex;background:var(--line);border-radius:11px;padding:2px;margin:8px 0 4px}
+.seg button{flex:1;min-height:40px;border-radius:9px;color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--card);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}
+.pill{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.pill:disabled{opacity:.4}
+.bad{color:var(--bad)}
+section{margin-top:18px}
+h2{font-size:17px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.now{font-size:13px;font-weight:600;color:var(--acc);background:var(--tint);border-radius:8px;padding:2px 8px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--line)}
+.check{flex:1;min-width:0;display:flex;align-items:flex-start;gap:12px;padding:14px 10px 14px 14px;text-align:left}
+.box{flex:none;width:24px;height:24px;margin-top:0;border:2px solid var(--soft);border-radius:7px;display:grid;place-items:center}
+.box svg{width:16px;height:16px;display:none}
+.name{min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.check[aria-checked=true] .box{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.check[aria-checked=true] .box svg{display:block}
+.check[aria-checked=true] .name{color:var(--soft);text-decoration:line-through}
+.play{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;margin-right:10px;border-radius:12px;
+  background:var(--tint);color:var(--acc);font-weight:600;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.play svg{width:12px;height:14px}
+.edit{flex:1;min-width:0;text-align:left;padding:14px 8px 14px 14px;min-height:56px}
+.edit small{display:block;color:var(--soft);font-size:14px}
+.arrow{flex:none;width:44px;min-height:48px;font-size:20px;color:var(--acc)}
+.arrow:disabled{opacity:.25}
+.addrow{display:block;width:100%;min-height:48px;text-align:left;padding:0 14px;color:var(--acc)}
+.empty{padding:40px 0;text-align:center}
+.empty p{color:var(--soft);margin:0 auto 20px;max-width:34ch}
+.stack{display:flex;flex-direction:column;gap:10px}
+.main{min-height:50px;border-radius:13px;background:var(--acc);color:var(--on-acc);font-weight:600;padding:0 18px;width:100%}
+.second{min-height:50px;border-radius:13px;border:1px solid var(--line);background:var(--card);padding:0 18px;width:100%}
+.tip{display:flex;gap:8px;align-items:flex-start;background:var(--tint);border-radius:14px;padding:12px 6px 12px 14px;margin-top:10px;font-size:15px}
+.tip p{margin:0;flex:1}
+.tip button{width:44px;min-height:44px;margin:-10px 0;font-size:20px;color:var(--soft)}
+dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-width:none;
+  max-height:82dvh;overflow:auto;padding:18px 16px;margin:calc(env(safe-area-inset-top) + 24px) auto auto}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{font-size:20px;margin-bottom:12px}
+dialog p{margin:0 0 12px;color:var(--soft);font-size:15px}
+label{display:block;font-size:15px;color:var(--soft);margin-bottom:12px}
+label input,label select,label textarea{display:block;width:100%;margin-top:5px;min-height:48px;padding:11px 12px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:17px}
+label textarea{resize:vertical}
+.err{color:var(--bad);font-size:15px;margin:0 0 12px}
+.sep{height:1px;background:var(--line);margin:18px 0}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 14px);max-width:560px;margin:0 auto;z-index:5;
+  display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:14px;padding:4px 6px 4px 16px;min-height:52px}
+#toast span{flex:1;padding:8px 0}
+#toast button{min-height:44px;padding:0 12px;font-weight:700;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><p style="padding:24px">Bu sayfa için JavaScript açık olmalı.</p></noscript>
+<script>
+"use strict";
+(() => {
+const KEY = "haftalik-plan.v1";
+const DAYS = ["Her gün", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
+const MAX_MIN = 1439;
+const app = document.getElementById("app");
+const sheet = document.getElementById("sheet");
+const toast = document.getElementById("toast");
+const standalone = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+
+/* ---------- küçük yardımcılar ---------- */
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "value") el.value = v;
+    else el.setAttribute(k, v === true ? "" : String(v));
+  }
+  // Metinler her zaman metin düğümü olarak eklenir, HTML olarak yorumlanmaz.
+  for (const kid of kids.flat()) if (kid != null && kid !== false) el.append(kid);
+  return el;
+}
+function icon(box, d, stroke) {
+  const ns = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(ns, "svg"), p = document.createElementNS(ns, "path");
+  s.setAttribute("viewBox", box); s.setAttribute("aria-hidden", "true");
+  p.setAttribute("d", d);
+  p.setAttribute("fill", stroke ? "none" : "currentColor");
+  if (stroke) { p.setAttribute("stroke", "currentColor"); p.setAttribute("stroke-width", "2.5"); p.setAttribute("stroke-linecap", "round"); p.setAttribute("stroke-linejoin", "round"); }
+  s.append(p);
+  return s;
+}
+const uid = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const weekday = () => (new Date().getDay() + 6) % 7 + 1;
+const dayKey = () => ymd(new Date());
+function weekKey() { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (weekday() - 1)); return "h" + ymd(d); }
+// İşaret, atıldığı günü ya da haftayı saklar. Gün ya da hafta değişince kendiliğinden kalkar.
+const stamp = it => it.d === 0 ? dayKey() : weekKey();
+const isDone = it => it.k === stamp(it);
+
+/* ---------- veri ---------- */
+const clean = (s, n) => String(s).replace(/\r/g, "").trim().slice(0, n);
+function toMin(v) { const n = Number(v); return Number.isInteger(n) && n >= 1 && n <= MAX_MIN ? n : null; }
+function fresh() { return { v: 1, active: null, tabs: [], seen: [], tip: true }; }
+function normalize(o) {
+  const s = fresh();
+  if (!o || !Array.isArray(o.tabs)) return null;
+  for (const t of o.tabs.slice(0, 60)) {
+    if (!t || !Array.isArray(t.items)) continue;
+    s.tabs.push({
+      id: typeof t.id === "string" && t.id ? t.id : uid(),
+      n: clean(t.n ?? "", 40) || "Adsız",
+      items: t.items.slice(0, 500).filter(i => i && typeof i.t === "string" && clean(i.t, 500)).map(i => ({
+        id: typeof i.id === "string" && i.id ? i.id : uid(),
+        d: Number.isInteger(i.d) && i.d >= 0 && i.d <= 7 ? i.d : 0,
+        t: clean(i.t, 500), m: toMin(i.m), k: typeof i.k === "string" ? i.k : null
+      }))
+    });
+  }
+  s.active = s.tabs.some(t => t.id === o.active) ? o.active : s.tabs[0]?.id ?? null;
+  s.seen = Array.isArray(o.seen) ? o.seen.filter(x => typeof x === "string").slice(-60) : [];
+  s.tip = o.tip !== false;
+  return s;
+}
+let storageOk = true;
+function load() {
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch { storageOk = false; }
+  if (!raw) return fresh();
+  try { const s = normalize(JSON.parse(raw)); if (s) return s; } catch {}
+  try { localStorage.setItem(KEY + ".bozuk", raw); } catch {}
+  return fresh();
+}
+let S = load();
+let view = "today", editing = false, drawnDay = dayKey();
+
+function save() {
+  // Safari'de adres hep güncel planı taşır; böylece ana ekrana eklenen simge son hâliyle açılır.
+  if (!standalone && S.tabs.length) {
+    const code = encode(S);
+    remember(code);
+    try { history.replaceState(null, "", "#plan=" + code); } catch {}
+  }
+  try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk = true; } catch { storageOk = false; }
+}
+const hash = s => { let x = 5381; for (let i = 0; i < s.length; i++) x = (x * 33 ^ s.charCodeAt(i)) >>> 0; return x.toString(36) + "." + s.length; };
+function remember(code) { const k = hash(code); S.seen = S.seen.filter(x => x !== k).concat(k).slice(-60); }
+
+/* ---------- paylaşım kodu ---------- */
+function encode(s) {
+  const o = { v: 1, t: s.tabs.map(t => ({ n: t.n, i: t.items.map(i => i.m ? [i.d, i.t, i.m] : [i.d, i.t]) })) };
+  let bin = "";
+  for (const b of new TextEncoder().encode(JSON.stringify(o))) bin += String.fromCharCode(b);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decode(code) {
+  try {
+    const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+    const o = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+    if (!o || o.v !== 1 || !Array.isArray(o.t)) return null;
+    const s = normalize({ tabs: o.t.map(t => ({ n: t?.n, items: Array.isArray(t?.i) ? t.i.filter(Array.isArray).map(i => ({ d: i[0], t: i[1], m: i[2] })) : null })) });
+    return s && s.tabs.length ? s : null;
+  } catch { return null; }
+}
+function extract(text) {
+  const s = String(text).replace(/\s+/g, "");
+  const m = s.match(/#plan=([A-Za-z0-9_-]+)/);
+  return m ? m[1] : /^[A-Za-z0-9_-]+$/.test(s) ? s : null;
+}
+const shareLink = () => location.origin + location.pathname + "#plan=" + encode(S);
+
+/* ---------- bildirim ve geri alma ---------- */
+let toastTimer;
+function say(text, undo) {
+  clearTimeout(toastTimer);
+  toast.replaceChildren(h("span", null, text));
+  if (undo) toast.append(h("button", { onclick: () => { toast.hidden = true; S = undo; save(); draw(); } }, "Geri al"));
+  toast.hidden = false;
+  toastTimer = setTimeout(() => { toast.hidden = true; }, undo ? 8000 : 3500);
+}
+const snapshot = () => JSON.parse(JSON.stringify(S));
+function change(fn, text) { const old = snapshot(); fn(); save(); draw(); if (text) say(text, old); }
+
+/* ---------- pencere ---------- */
+function openSheet(title, ...body) {
+  sheet.replaceChildren(h("h2", { id: "sheet-title" }, title), ...body);
+  if (!sheet.open) sheet.showModal();
+  sheet.scrollTop = 0;
+}
+const closeSheet = () => { if (sheet.open) sheet.close(); };
+sheet.addEventListener("click", e => { if (e.target === sheet) { const r = sheet.getBoundingClientRect(); if (e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) closeSheet(); } });
+const cancel = (text = "Vazgeç") => h("button", { type: "button", class: "second", onclick: closeSheet }, text);
+
+function tabSheet(tab) {
+  const name = h("input", { maxlength: 40, value: tab?.n ?? "", placeholder: "Örneğin Spor", autocomplete: "off", enterkeyhint: "done" });
+  const err = h("p", { class: "err", role: "alert", hidden: true }, "Sekmeye bir ad yaz.");
+  openSheet(tab ? "Sekmenin adı" : "Yeni sekme", h("form", {
+    onsubmit: e => {
+      e.preventDefault();
+      const n = clean(name.value, 40);
+      if (!n) { err.hidden = false; name.focus(); return; }
+      closeSheet();
+      change(() => { if (tab) S.tabs.find(t => t.id === tab.id).n = n; else { const t = { id: uid(), n, items: [] }; S.tabs.push(t); S.active = t.id; } });
+    }
+  }, h("label", null, "Ad", name), err, h("div", { class: "stack" }, h("button", { class: "main" }, tab ? "Kaydet" : "Sekmeyi ekle"), cancel())));
+  name.focus();
+}
+
+function itemSheet(it, day) {
+  const text = h("textarea", { rows: 3, maxlength: 500, value: it?.t ?? "" });
+  const min = h("input", { inputmode: "numeric", maxlength: 4, autocomplete: "off", value: it?.m ?? "", placeholder: "Boş bırakabilirsin" });
+  const sel = h("select", null, DAYS.map((d, i) => h("option", { value: i }, d)));
+  sel.value = String(it ? it.d : day);
+  const err = h("p", { class: "err", role: "alert", hidden: true });
+  const fail = (m, el) => { err.textContent = m; err.hidden = false; el.focus(); };
+  openSheet(it ? "İşi düzenle" : "Yeni iş", h("form", {
+    onsubmit: e => {
+      e.preventDefault();
+      const t = clean(text.value, 500), raw = min.value.trim(), m = raw ? toMin(raw) : null, d = Number(sel.value);
+      if (!t) return fail("İşi yaz.", text);
+      if (raw && !m) return fail("Süre 1 ile " + MAX_MIN + " arasında tam sayı olmalı.", min);
+      closeSheet();
+      change(() => {
+        const items = tab().items;
+        if (!it) { items.push({ id: uid(), d, t, m, k: null }); return; }
+        const cur = items.find(x => x.id === it.id);
+        const moved = cur.d !== d;
+        Object.assign(cur, { t, m, d });
+        if (moved) { items.splice(items.indexOf(cur), 1); items.push(cur); }
+      });
+    }
+  },
+    h("label", null, "İş", text),
+    h("label", null, "Süre (dakika)", min),
+    h("label", null, "Gün", sel), err,
+    h("div", { class: "stack" },
+      h("button", { class: "main" }, it ? "Kaydet" : "Ekle"),
+      it && h("button", { type: "button", class: "second bad", onclick: () => { closeSheet(); change(() => { const a = tab().items; a.splice(a.findIndex(x => x.id === it.id), 1); }, "İş silindi."); } }, "İşi sil"),
+      cancel())));
+  if (!it) text.focus();
+}
+
+function menuSheet() {
+  const t = tab();
+  openSheet("Seçenekler", h("div", { class: "stack" },
+    t && h("button", { class: "second", onclick: () => { closeSheet(); change(() => t.items.forEach(i => { i.k = null; }), "İşaretler kaldırıldı."); } }, "Bu sekmenin işaretlerini kaldır"),
+    S.tabs.length > 0 && h("button", { class: "second", onclick: backupSheet }, "Planı kopyala"),
+    h("button", { class: "second", onclick: () => restoreSheet() }, "Plan yapıştır"),
+    cancel("Kapat")),
+    h("div", { class: "sep" }),
+    h("p", null, "Her gün işlerinin işareti ertesi gün, diğer günlerinki yeni hafta başlayınca kendiliğinden kalkar."),
+    h("p", null, "Planın yalnız bu telefonda durur. Ara sıra kopyalayıp Notlar'a yapıştırırsan yedeğin olur."));
+}
+
+function backupSheet() {
+  const area = h("textarea", { rows: 5, readonly: true, value: shareLink(), "aria-label": "Plan bağlantısı" });
+  const note = h("p", { role: "status" }, "Bu bağlantı planının tamamını içerir, işaretler hariç. Elindeki herkes planını okuyabilir.");
+  openSheet("Planı kopyala", note, h("label", null, "Bağlantı", area), h("div", { class: "stack" },
+    h("button", { class: "main", onclick: async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(area.value); ok = true; } catch { area.focus(); area.select(); area.setSelectionRange(0, area.value.length); try { ok = document.execCommand("copy"); } catch {} }
+      note.textContent = ok ? "Kopyalandı. Notlar'a ya da kendine bir mesaja yapıştır." : "Kopyalanamadı. Metne basılı tutup Tümünü Seç, sonra Kopyala de.";
+    } }, "Kopyala"), cancel("Kapat")));
+}
+
+function restoreSheet() {
+  const area = h("textarea", { rows: 5, autocapitalize: "off", autocorrect: "off", spellcheck: "false", placeholder: "Kopyaladığın plan bağlantısı" });
+  const err = h("p", { class: "err", role: "alert", hidden: true }, "Bunda okunabilir bir plan bulamadım. Bağlantının tamamını yapıştır.");
+  openSheet("Plan yapıştır", h("form", {
+    onsubmit: e => {
+      e.preventDefault();
+      const code = extract(area.value), plan = code && decode(code);
+      if (!plan) { err.hidden = false; return; }
+      offer(plan, code);
+    }
+  }, h("label", null, "Bağlantı", area), err, h("div", { class: "stack" }, h("button", { class: "main" }, "Devam"), cancel())));
+  area.focus();
+}
+
+function putIn(plan, code, mode) {
+  closeSheet();
+  const n = plan.tabs.reduce((a, t) => a + t.items.length, 0);
+  const had = S.tabs.length > 0;
+  const old = snapshot();
+  if (mode === "add") S.tabs.push(...plan.tabs); else S.tabs = plan.tabs;
+  S.active = plan.tabs[0].id;
+  remember(code);
+  old.seen = S.seen.slice();
+  save(); draw();
+  say(n + " iş aktarıldı.", had ? old : null);
+}
+// Var olan bir planın üzerine sormadan yazılmaz.
+function offer(plan, code) {
+  if (!S.tabs.length) return putIn(plan, code, "replace");
+  const names = plan.tabs.map(t => t.n + " (" + t.items.length + " iş)").join(", ");
+  openSheet("Bu plan ne yapılsın?", h("p", null, "Gelen plan: " + names + ". Telefonunda zaten bir plan var."), h("div", { class: "stack" },
+    h("button", { class: "main", onclick: () => putIn(plan, code, "add") }, "Yeni sekme olarak ekle"),
+    h("button", { class: "second bad", onclick: () => putIn(plan, code, "replace") }, "Mevcut planımı sil, bunu koy"),
+    h("button", { class: "second", onclick: () => { closeSheet(); remember(code); save(); draw(); } }, "Mevcut planım kalsın")));
+}
+function fromAddress() {
+  const m = location.hash.match(/^#plan=([A-Za-z0-9_-]+)$/);
+  if (!m) { if (location.hash.startsWith("#plan")) say("Bağlantıdaki plan okunamadı."); return; }
+  const code = m[1];
+  if (S.seen.includes(hash(code)) || (S.tabs.length && code === encode(S))) return;
+  const plan = decode(code);
+  if (!plan) { say("Bağlantıdaki plan okunamadı. Bağlantı eksik kopyalanmış olabilir."); return; }
+  offer(plan, code);
+}
+
+/* ---------- ekran ---------- */
+const tab = () => S.tabs.find(t => t.id === S.active) ?? null;
+
+function row(it, group, idx) {
+  if (editing) {
+    const move = dir => {
+      const a = tab().items, other = group[idx + dir], i = a.indexOf(it), j = a.indexOf(other);
+      change(() => { [a[i], a[j]] = [a[j], a[i]]; });
+      const r = app.querySelector('[data-id="' + CSS.escape(it.id) + '"]');
+      const want = r?.querySelector(dir < 0 ? ".up" : ".down");
+      (want && !want.disabled ? want : r?.querySelector(".arrow:not(:disabled)"))?.focus();
+    };
+    return h("div", { class: "row", "data-id": it.id },
+      h("button", { class: "edit", onclick: () => itemSheet(it) }, h("span", { class: "name" }, it.t), h("small", null, it.m ? it.m + " dk, düzenle" : "Süresiz, düzenle")),
+      h("button", { class: "arrow up", "aria-label": "Yukarı taşı: " + it.t, disabled: idx === 0, onclick: () => move(-1) }, "↑"),
+      h("button", { class: "arrow down", "aria-label": "Aşağı taşı: " + it.t, disabled: idx === group.length - 1, onclick: () => move(1) }, "↓"));
+  }
+  const done = isDone(it);
+  const check = h("button", { class: "check", role: "checkbox", "aria-checked": done ? "true" : "false" },
+    h("span", { class: "box" }, icon("0 0 16 16", "M3 8.5l3.2 3.2L13 5", true)), h("span", { class: "name" }, it.t));
+  check.addEventListener("click", () => {
+    it.k = isDone(it) ? null : stamp(it);
+    check.setAttribute("aria-checked", isDone(it) ? "true" : "false");
+    save();
+  });
+  return h("div", { class: "row", "data-id": it.id }, check,
+    it.m && h("a", { class: "play", href: "shortcuts://run-shortcut?name=Timer&input=text&text=" + it.m, "aria-label": it.m + " dakikalık sayacı başlat" },
+      icon("0 0 12 14", "M1 1.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L2.2.5A.8.8 0 0 0 1 1.2z"), it.m + " dk"));
+}
+function daySection(d) {
+  const group = tab().items.filter(i => i.d === d);
+  return h("section", null,
+    h("h2", null, DAYS[d], d === weekday() && h("span", { class: "now" }, "Bugün")),
+    h("div", { class: "list" }, group.map((it, i) => row(it, group, i)),
+      h("button", { class: "addrow", onclick: () => itemSheet(null, d), "aria-label": DAYS[d] + " için iş ekle" }, "+ İş ekle")));
+}
+function draw() {
+  drawnDay = dayKey();
+  const scroll = app.querySelector(".tabs")?.scrollLeft ?? 0;
+  const t = tab();
+  const date = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" });
+  const out = [h("header", null, h("h1", null, "Haftalık plan", h("small", null, date)),
+    t && h("button", { class: "txt", "aria-pressed": editing ? "true" : "false", onclick: () => { editing = !editing; draw(); } }, editing ? "Bitti" : "Düzenle"),
+    h("button", { class: "txt dots", "aria-label": "Seçenekler", onclick: menuSheet }, "⋯"))];
+  if (!storageOk) out.push(h("div", { class: "tip", role: "alert" }, h("p", null, "Bu tarayıcı planı saklayamıyor. Özel sekmedeysen normal sekmede aç.")));
+  if (!t) {
+    out.push(h("div", { class: "empty" }, h("p", null, "Her program kendi sekmesinde durur. İlk sekmeni ekle ya da kopyaladığın planı yapıştır."),
+      h("div", { class: "stack" }, h("button", { class: "main", onclick: () => tabSheet() }, "Sekme ekle"), h("button", { class: "second", onclick: () => restoreSheet() }, "Plan yapıştır"))));
+    app.replaceChildren(...out);
+    return;
+  }
+  if (!standalone && S.tip) out.push(h("div", { class: "tip" },
+    h("p", null, "Planı ana ekranına ekle: Safari'de Paylaş, sonra Ana Ekrana Ekle. Sonra hep o simgeden aç, çünkü simge ile Safari ayrı planlar tutar."),
+    h("button", { "aria-label": "Bu notu kapat", onclick: () => { S.tip = false; save(); draw(); } }, "×")));
+  out.push(h("nav", { class: "tabs", "aria-label": "Sekmeler" },
+    S.tabs.map(x => h("button", { class: "tab", "aria-pressed": x.id === t.id ? "true" : "false", onclick: () => { S.active = x.id; save(); draw(); } }, x.n)),
+    h("button", { class: "tab add", onclick: () => tabSheet() }, "+ Sekme")));
+  if (editing) {
+    const i = S.tabs.indexOf(t);
+    const shift = d => change(() => { S.tabs.splice(i, 1); S.tabs.splice(i + d, 0, t); });
+    out.push(h("div", { class: "tools" },
+      h("button", { class: "pill", onclick: () => tabSheet(t) }, "Adını değiştir"),
+      S.tabs.length > 1 && h("button", { class: "pill", disabled: i === 0, "aria-label": "Sekmeyi sola taşı", onclick: () => shift(-1) }, "←"),
+      S.tabs.length > 1 && h("button", { class: "pill", disabled: i === S.tabs.length - 1, "aria-label": "Sekmeyi sağa taşı", onclick: () => shift(1) }, "→"),
+      h("button", { class: "pill bad", onclick: () => openSheet("“" + t.n + "” silinsin mi?", h("p", null, "İçindeki " + t.items.length + " iş de silinir."), h("div", { class: "stack" },
+        h("button", { class: "second bad", onclick: () => { closeSheet(); change(() => { S.tabs = S.tabs.filter(x => x.id !== t.id); S.active = (S.tabs[i] ?? S.tabs[i - 1])?.id ?? null; if (!S.tabs.length) editing = false; }, "Sekme silindi."); } }, "Sekmeyi sil"), cancel())) }, "Sekmeyi sil")));
+  }
+  out.push(h("div", { class: "seg", role: "group", "aria-label": "Görünüm" },
+    h("button", { "aria-pressed": view === "today" ? "true" : "false", onclick: () => { view = "today"; draw(); } }, "Bugün"),
+    h("button", { "aria-pressed": view === "week" ? "true" : "false", onclick: () => { view = "week"; draw(); } }, "Tüm hafta")));
+  out.push(h("main", null, (view === "today" ? [0, weekday()] : [0, 1, 2, 3, 4, 5, 6, 7]).map(daySection)));
+  app.replaceChildren(...out);
+  const bar = app.querySelector(".tabs"), on = bar.querySelector('[aria-pressed="true"]');
+  bar.scrollLeft = scroll;
+  if (on.offsetLeft < bar.scrollLeft || on.offsetLeft + on.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollLeft = on.offsetLeft - 16;
+}
+
+/* ---------- başlangıç ---------- */
+draw();
+fromAddress();
+addEventListener("hashchange", fromAddress);
+addEventListener("storage", e => { if (e.key === KEY && !sheet.open) { S = load(); draw(); } });
+const wake = () => { if (document.visibilityState === "visible" && drawnDay !== dayKey() && !sheet.open) draw(); };
+document.addEventListener("visibilitychange", wake);
+addEventListener("pageshow", wake);
+setInterval(wake, 60000);
+if (S.tabs.length) navigator.storage?.persist?.().catch(() => {});
+})();
+</script>
+</body>
+</html>
