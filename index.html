@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayaç</title>
+</head>
+<body style="font-family:-apple-system,sans-serif;text-align:center;padding-top:30vh">
+<a id="b" style="font-size:32px">▶ Sayacı başlat</a>
+<script>
+const dk = parseInt(new URLSearchParams(location.search).get("dk"), 10) || 25;
+const url = "shortcuts://run-shortcut?name=Timer&input=text&text=" + dk;
+const b = document.getElementById("b");
+b.href = url;
+b.textContent = "▶ " + dk + " dk başlat";
+location.href = url;
+</script>
+</body>
+</html>
