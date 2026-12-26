@@ -445,6 +445,7 @@ document.addEventListener("visibilitychange", wake);
 addEventListener("pageshow", wake);
 setInterval(wake, 60000);
 if (S.tabs.length) navigator.storage?.persist?.().catch(() => {});
+if (S.tabs.length && !sheet.open) save();
 })();
 </script>
 </body>
